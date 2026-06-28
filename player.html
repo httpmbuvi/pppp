@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watching: The Dark Knight Returns | Dankit Stream</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/player.css">
+</head>
+<body style="background-color: #050505;">
+
+    <div class="player-container" id="playerContainer">
+        <a href="movie-details.html" class="back-btn" title="Back to details"><i class="fa-solid fa-arrow-left"></i></a>
+        
+        <!-- Video Element -->
+        <video id="videoElement" poster="">
+            <source src="" type="video/mp4">
+            Your browser does not support HTML5 video.
+        </video>
+
+        <div class="auto-next-overlay" id="autoNextOverlay">
+            <h3>Up Next in <span id="countdown">5</span>...</h3>
+            <div style="display: flex; align-items: center; gap: 20px; background: var(--glass-bg); padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+                <img src="https://images.unsplash.com/photo-1534809027769-6217b9a46635?q=80&w=100&h=60&auto=format&fit=crop" style="border-radius: 5px;">
+                <div>
+                    <h4 style="margin-bottom: 5px;">The Lost City</h4>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">2h 05m</p>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="location.reload()">Play Now</button>
+            <button class="btn btn-secondary" onclick="document.getElementById('autoNextOverlay').classList.remove('active')" style="margin-top: 10px;">Cancel</button>
+        </div>
+
+        <div class="player-controls">
+            <div class="progress-container" id="progressContainer">
+                <div class="progress-filled" id="progressBar"></div>
+            </div>
+            
+            <div class="controls-main">
+                <div class="controls-left">
+                    <button class="control-btn" id="playBtn" title="Play/Pause"><i class="fa-solid fa-play"></i></button>
+                    <button class="control-btn" id="skipBack" title="Skip Backward 10s"><i class="fa-solid fa-rotate-left"></i></button>
+                    <button class="control-btn" id="skipForward" title="Skip Forward 10s"><i class="fa-solid fa-rotate-right"></i></button>
+                    
+                    <div class="volume-container">
+                        <button class="control-btn" id="muteBtn" title="Mute"><i class="fa-solid fa-volume-high"></i></button>
+                        <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.05" value="1">
+                    </div>
+                    
+                    <div class="time-display">
+                        <span id="currentTime">00:00</span> / <span id="durationTime">00:00</span>
+                    </div>
+                </div>
+                
+                <div class="controls-right">
+                    <select class="speed-select" id="speedSelect" title="Playback Speed">
+                        <option value="0.5">0.5x</option>
+                        <option value="1" selected>1x</option>
+                        <option value="1.5">1.5x</option>
+                        <option value="2">2x</option>
+                    </select>
+                    <button class="control-btn" id="subtitlesBtn" title="Toggle Subtitles"><i class="fa-solid fa-closed-captioning"></i></button>
+                    <button class="control-btn" id="pipBtn" title="Picture in Picture"><i class="fa-solid fa-clone"></i></button>
+                    <button class="control-btn" id="theaterBtn" title="Theater Mode"><i class="fa-solid fa-tv"></i></button>
+                    <button class="control-btn" id="fullscreenBtn" title="Fullscreen"><i class="fa-solid fa-expand"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" style="max-width: 1200px;">
+        <div class="player-page-content">
+            <div class="video-info-section">
+                <h1 id="playerTitle" style="font-size: 2rem; margin-bottom: 10px;">The Dark Knight Returns</h1>
+                <div style="color: var(--text-muted); margin-bottom: 20px; display: flex; gap: 15px; font-size: 0.9rem;">
+                    <span id="playerViews">12.5M Views</span>
+                    <span><i class="fa-solid fa-star" style="color: var(--gold-highlight)"></i> 4.9</span>
+                    <span id="playerCategory">2026</span>
+                </div>
+                <div class="glass-panel" style="padding: 20px;">
+                    <p id="playerDesc" style="line-height: 1.8; color: #ddd;">
+                        Experience the epic conclusion to the legendary saga. In a world on the brink of collapse, an old hero must rise again to face a threat unlike any other. Facing impossible odds and a new generation of villains, the legacy of the Dark Knight will be tested.
+                    </p>
+                    <div style="margin-top: 20px; display: flex; gap: 10px;">
+                        <button class="btn btn-secondary"><i class="fa-solid fa-plus"></i> Add to List</button>
+                        <button class="btn btn-secondary"><i class="fa-solid fa-share"></i> Share</button>
+                        <button class="btn btn-secondary"><i class="fa-solid fa-flag"></i> Report</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="related-videos">
+                <h3 style="margin-bottom: 20px;">Up Next</h3>
+                
+                <div class="related-video-card" onclick="location.reload()">
+                    <img src="https://images.unsplash.com/photo-1534809027769-6217b9a46635?q=80&w=120&h=68&auto=format&fit=crop" class="related-thumb">
+                    <div class="related-info">
+                        <h4>The Lost City</h4>
+                        <p>Action &bull; 2h 05m</p>
+                    </div>
+                </div>
+                <div class="related-video-card" onclick="location.reload()">
+                    <img src="https://images.unsplash.com/photo-1533613220915-609f661a6fe1?q=80&w=120&h=68&auto=format&fit=crop" class="related-thumb">
+                    <div class="related-info">
+                        <h4>Cyberpunk 2099</h4>
+                        <p>Sci-Fi &bull; 1h 55m</p>
+                    </div>
+                </div>
+                <div class="related-video-card" onclick="location.reload()">
+                    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=120&h=68&auto=format&fit=crop" class="related-thumb">
+                    <div class="related-info">
+                        <h4>Neon Shadows</h4>
+                        <p>Thriller &bull; 2h 10m</p>
+                    </div>
+                </div>
+                <div class="related-video-card" onclick="location.reload()">
+                    <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?q=80&w=120&h=68&auto=format&fit=crop" class="related-thumb">
+                    <div class="related-info">
+                        <h4>Ocean's Whisper</h4>
+                        <p>Drama &bull; 1h 45m</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/db.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const video = document.getElementById('videoElement');
+            const playerContainer = document.getElementById('playerContainer');
+            
+            // Load dynamic data from DB
+            const urlParams = new URLSearchParams(window.location.search);
+            const videoId = urlParams.get('id');
+            if (videoId && typeof DB !== 'undefined') {
+                const videoData = DB.getVideoById(videoId);
+                if (videoData) {
+                    document.title = `Watching: ${videoData.title} | Dankit Stream`;
+                    document.getElementById('playerTitle').textContent = videoData.title;
+                    document.getElementById('playerViews').textContent = videoData.views + " Views";
+                    document.getElementById('playerCategory').textContent = videoData.category;
+                    document.getElementById('playerDesc').textContent = videoData.description || 'No description available.';
+                    
+                    video.poster = videoData.poster;
+                    
+                    if (videoData.url === 'localfile' && typeof VideoStorage !== 'undefined') {
+                        VideoStorage.getVideoFile(videoData.id).then(blob => {
+                            if (blob) {
+                                video.querySelector('source').src = URL.createObjectURL(blob);
+                                video.load();
+                            } else {
+                                console.error("Could not find video blob in IDB.");
+                            }
+                        });
+                    } else {
+                        video.querySelector('source').src = videoData.url;
+                        video.load();
+                    }
+                }
+            }
+            const playBtn = document.getElementById('playBtn');
+            const progressContainer = document.getElementById('progressContainer');
+            const progressBar = document.getElementById('progressBar');
+            const currentTimeEl = document.getElementById('currentTime');
+            const durationTimeEl = document.getElementById('durationTime');
+            const skipBack = document.getElementById('skipBack');
+            const skipForward = document.getElementById('skipForward');
+            const muteBtn = document.getElementById('muteBtn');
+            const volumeSlider = document.getElementById('volumeSlider');
+            const speedSelect = document.getElementById('speedSelect');
+            const pipBtn = document.getElementById('pipBtn');
+            const theaterBtn = document.getElementById('theaterBtn');
+            const fullscreenBtn = document.getElementById('fullscreenBtn');
+            const subtitlesBtn = document.getElementById('subtitlesBtn');
+            const autoNextOverlay = document.getElementById('autoNextOverlay');
+            const countdownEl = document.getElementById('countdown');
+
+            // Format time
+            function formatTime(seconds) {
+                const min = Math.floor(seconds / 60);
+                const sec = Math.floor(seconds % 60);
+                return `${min < 10 ? '0' : ''}${min}:${sec < 10 ? '0' : ''}${sec}`;
+            }
+
+            // Play/Pause
+            function togglePlay() {
+                if (video.paused) {
+                    video.play();
+                    playBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+                } else {
+                    video.pause();
+                    playBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+                }
+            }
+
+            playBtn.addEventListener('click', togglePlay);
+            video.addEventListener('click', togglePlay);
+
+            // Update Progress
+            video.addEventListener('timeupdate', () => {
+                const percent = (video.currentTime / video.duration) * 100;
+                progressBar.style.width = `${percent}%`;
+                currentTimeEl.textContent = formatTime(video.currentTime);
+            });
+
+            // Set Duration on Load
+            video.addEventListener('loadedmetadata', () => {
+                durationTimeEl.textContent = formatTime(video.duration);
+            });
+
+            // Scrub Progress
+            progressContainer.addEventListener('click', (e) => {
+                const pos = (e.pageX - progressContainer.getBoundingClientRect().left) / progressContainer.offsetWidth;
+                video.currentTime = pos * video.duration;
+            });
+
+            // Skip
+            skipBack.addEventListener('click', () => video.currentTime -= 10);
+            skipForward.addEventListener('click', () => video.currentTime += 10);
+
+            // Volume
+            muteBtn.addEventListener('click', () => {
+                video.muted = !video.muted;
+                if(video.muted) {
+                    muteBtn.innerHTML = '<i class="fa-solid fa-volume-xmark"></i>';
+                    volumeSlider.value = 0;
+                } else {
+                    muteBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+                    volumeSlider.value = video.volume;
+                }
+            });
+
+            volumeSlider.addEventListener('input', (e) => {
+                video.volume = e.target.value;
+                video.muted = false;
+                if (video.volume === 0) {
+                    muteBtn.innerHTML = '<i class="fa-solid fa-volume-xmark"></i>';
+                } else if (video.volume < 0.5) {
+                    muteBtn.innerHTML = '<i class="fa-solid fa-volume-low"></i>';
+                } else {
+                    muteBtn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
+                }
+            });
+
+            // Playback Speed
+            speedSelect.addEventListener('change', (e) => {
+                video.playbackRate = e.target.value;
+            });
+
+            // Picture in Picture
+            pipBtn.addEventListener('click', async () => {
+                if (document.pictureInPictureElement) {
+                    await document.exitPictureInPicture();
+                } else if (document.pictureInPictureEnabled) {
+                    await video.requestPictureInPicture();
+                }
+            });
+
+            // Theater Mode
+            theaterBtn.addEventListener('click', () => {
+                playerContainer.classList.toggle('theater-mode');
+            });
+
+            // Fullscreen
+            fullscreenBtn.addEventListener('click', () => {
+                if (!document.fullscreenElement) {
+                    if(playerContainer.requestFullscreen) {
+                        playerContainer.requestFullscreen();
+                    } else if(playerContainer.webkitRequestFullscreen) {
+                        playerContainer.webkitRequestFullscreen();
+                    }
+                    fullscreenBtn.innerHTML = '<i class="fa-solid fa-compress"></i>';
+                } else {
+                    if(document.exitFullscreen) {
+                        document.exitFullscreen();
+                    } else if(document.webkitExitFullscreen) {
+                        document.webkitExitFullscreen();
+                    }
+                    fullscreenBtn.innerHTML = '<i class="fa-solid fa-expand"></i>';
+                }
+            });
+
+            // Subtitles Toggle (Mock)
+            let subsEnabled = false;
+            subtitlesBtn.addEventListener('click', () => {
+                subsEnabled = !subsEnabled;
+                if (subsEnabled) {
+                    subtitlesBtn.style.color = 'var(--accent-color)';
+                } else {
+                    subtitlesBtn.style.color = 'white';
+                }
+            });
+
+            // Auto Next
+            video.addEventListener('ended', () => {
+                autoNextOverlay.classList.add('active');
+                let count = 5;
+                countdownEl.textContent = count;
+                const interval = setInterval(() => {
+                    count--;
+                    countdownEl.textContent = count;
+                    if (count <= 0) {
+                        clearInterval(interval);
+                        // In a real app, this would redirect to next video
+                        // location.reload();
+                    }
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>

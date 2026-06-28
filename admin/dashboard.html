@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Dankit Stream Admin</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Admin Custom CSS -->
+    <link rel="stylesheet" href="css/admin.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            Dankit<span>Stream</span>
+        </div>
+        <ul class="nav flex-column mt-3">
+            <li class="nav-item">
+                <a class="nav-link" href="dashboard.html">
+                    <i class="fa-solid fa-gauge"></i> Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="videos.html">
+                    <i class="fa-solid fa-video"></i> Video Management
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="movies.html">
+                    <i class="fa-solid fa-film"></i> Movie Management
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="users.html">
+                    <i class="fa-solid fa-users"></i> Users
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="settings.html">
+                    <i class="fa-solid fa-gear"></i> Settings
+                </a>
+            </li>
+            <li class="nav-item mt-5">
+                <a class="nav-link text-danger" href="#" id="logoutBtn">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <div class="topbar">
+            <div>
+                <button class="btn btn-dark d-md-none" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+                <h4 class="m-0 d-inline-block ms-2">Admin Control Panel</h4>
+            </div>
+            <div>
+                <span class="me-3"><i class="fa-solid fa-user"></i> Welcome, Admin</span>
+                <a href="../index.html" class="btn btn-outline-light btn-sm" target="_blank"><i class="fa-solid fa-eye"></i> View Site</a>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="h3 m-0">Dashboard Overview</h2>
+            <div class="text-muted">Last updated: Just now</div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="row mb-4 g-3">
+            <div class="col-xl-3 col-md-6">
+                <div class="card h-100 p-3 border-start border-danger border-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted small fw-bold text-uppercase mb-1">Total Videos</div>
+                            <div class="h3 mb-0 fw-bold">1,245</div>
+                        </div>
+                        <div class="fs-1 text-danger opacity-50"><i class="fa-solid fa-video"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="card h-100 p-3 border-start border-primary border-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted small fw-bold text-uppercase mb-1">Total Users</div>
+                            <div class="h3 mb-0 fw-bold">45,892</div>
+                        </div>
+                        <div class="fs-1 text-primary opacity-50"><i class="fa-solid fa-users"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="card h-100 p-3 border-start border-success border-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted small fw-bold text-uppercase mb-1">Total Views</div>
+                            <div class="h3 mb-0 fw-bold">2.4M</div>
+                        </div>
+                        <div class="fs-1 text-success opacity-50"><i class="fa-solid fa-eye"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="card h-100 p-3 border-start border-warning border-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted small fw-bold text-uppercase mb-1">Monthly Revenue</div>
+                            <div class="h3 mb-0 fw-bold">$84,250</div>
+                        </div>
+                        <div class="fs-1 text-warning opacity-50"><i class="fa-solid fa-dollar-sign"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="row mb-4 g-3">
+            <!-- Main Chart -->
+            <div class="col-lg-8">
+                <div class="card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h6 class="m-0 font-weight-bold">Monthly Views Overview</h6>
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">This Year</button>
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li><a class="dropdown-item" href="#">This Year</a></li>
+                                <li><a class="dropdown-item" href="#">Last Year</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="viewsChart" height="100"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pie Chart -->
+            <div class="col-lg-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h6 class="m-0 font-weight-bold">Subscriptions by Plan</h6>
+                    </div>
+                    <div class="card-body d-flex justify-content-center align-items-center">
+                        <canvas id="planChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> <!-- End Main Content -->
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Admin JS -->
+    <script src="js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            Chart.defaults.color = '#adb5bd';
+            Chart.defaults.borderColor = 'rgba(255,255,255,0.1)';
+
+            const ctxViews = document.getElementById('viewsChart').getContext('2d');
+            new Chart(ctxViews, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    datasets: [{
+                        label: 'Views (Thousands)',
+                        data: [120, 150, 180, 220, 260, 300, 280, 310, 340, 380, 420, 450],
+                        backgroundColor: 'rgba(229, 9, 20, 0.2)',
+                        borderColor: 'rgba(229, 9, 20, 1)',
+                        borderWidth: 2,
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+
+            const ctxPlan = document.getElementById('planChart').getContext('2d');
+            new Chart(ctxPlan, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Free', 'Basic', 'Premium', 'VIP 4K'],
+                    datasets: [{
+                        data: [45, 15, 25, 15],
+                        backgroundColor: ['#6c757d', '#0d6efd', '#E50914', '#D4AF37'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '75%',
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

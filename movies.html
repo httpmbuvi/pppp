@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies Library | Dankit Stream</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .movies-header {
+            padding: 120px 0 40px;
+            background: linear-gradient(180deg, rgba(229,9,20,0.1) 0%, var(--bg-color) 100%);
+        }
+        
+        .search-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .search-box {
+            position: relative;
+            flex: 1;
+            max-width: 400px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px 15px 45px;
+            border-radius: 30px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: white;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+        
+        .filter-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-tag {
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .filter-tag:hover, .filter-tag.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 60px;
+            margin-bottom: 60px;
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .page-btn:hover, .page-btn.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" class="logo-icon">
+                    <path d="M10 5H20C28.2843 5 35 11.7157 35 20C35 28.2843 28.2843 35 20 35H10V5Z" fill="url(#logoGrad)"/>
+                    <path d="M18 15L26 20L18 25V15Z" fill="#ffffff"/>
+                    <defs>
+                        <linearGradient id="logoGrad" x1="10" y1="5" x2="35" y2="35" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#E50914"/>
+                            <stop offset="1" stop-color="#FF3B30"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                Dankit<span>Stream</span>
+            </a>
+            
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="movies.html" class="active">Movies</a>
+                <a href="#">TV Shows</a>
+                <a href="#">Live TV</a>
+                <a href="#">Categories</a>
+                <a href="index.html#pricing">Pricing</a>
+            </div>
+            
+            <div class="nav-actions">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <a href="login.html" class="btn btn-secondary">Login</a>
+                <a href="register.html" class="btn btn-primary">Sign Up</a>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Movies Header -->
+    <section class="movies-header">
+        <div class="container">
+            <h1 class="section-title">Movies Library</h1>
+            
+            <div class="search-filter-bar">
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" id="movieSearch" placeholder="Search for movies, actors, or genres...">
+                </div>
+                
+                <div class="filter-tags">
+                    <div class="filter-tag active">All</div>
+                    <div class="filter-tag">Action</div>
+                    <div class="filter-tag">Comedy</div>
+                    <div class="filter-tag">Sci-Fi</div>
+                    <div class="filter-tag">Romance</div>
+                    <div class="filter-tag">Horror</div>
+                    <div class="filter-tag">Documentary</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Movies Grid -->
+    <section class="movie-section" style="padding-top: 0;">
+        <div class="container">
+            <div class="movie-grid" id="moviesGrid">
+                <!-- Javascript will filter these based on search -->
+                
+                <!-- Card 1 -->
+                <div class="movie-card" onclick="window.location.href='movie-details.html'">
+                    <div class="badge badge-premium">VIP</div>
+                    <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=400&h=600&auto=format&fit=crop" alt="Movie" class="movie-poster">
+                    <div class="movie-overlay">
+                        <a href="player.html" class="play-btn"><i class="fa-solid fa-play"></i></a>
+                        <div class="action-buttons">
+                            <div class="icon-btn"><i class="fa-regular fa-heart"></i></div>
+                            <div class="icon-btn"><i class="fa-solid fa-plus"></i></div>
+                        </div>
+                    </div>
+                    <div class="movie-info">
+                        <h3>The Dark Knight Returns</h3>
+                        <div class="movie-meta">
+                            <span>2026</span>
+                            <span class="rating"><i class="fa-solid fa-star"></i> 4.9</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="movie-card" onclick="window.location.href='movie-details.html'">
+                    <div class="badge badge-new">NEW</div>
+                    <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?q=80&w=400&h=600&auto=format&fit=crop" alt="Movie" class="movie-poster">
+                    <div class="movie-overlay">
+                        <a href="player.html" class="play-btn"><i class="fa-solid fa-play"></i></a>
+                        <div class="action-buttons">
+                            <div class="icon-btn"><i class="fa-regular fa-heart"></i></div>
+                            <div class="icon-btn"><i class="fa-solid fa-plus"></i></div>
+                        </div>
+                    </div>
+                    <div class="movie-info">
+                        <h3>Ocean's Whisper</h3>
+                        <div class="movie-meta">
+                            <span>2026</span>
+                            <span class="rating"><i class="fa-solid fa-star"></i> 4.8</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="movie-card" onclick="window.location.href='movie-details.html'">
+                    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=400&h=600&auto=format&fit=crop" alt="Movie" class="movie-poster">
+                    <div class="movie-overlay">
+                        <a href="player.html" class="play-btn"><i class="fa-solid fa-play"></i></a>
+                        <div class="action-buttons">
+                            <div class="icon-btn"><i class="fa-regular fa-heart"></i></div>
+                            <div class="icon-btn"><i class="fa-solid fa-plus"></i></div>
+                        </div>
+                    </div>
+                    <div class="movie-info">
+                        <h3>Neon Shadows</h3>
+                        <div class="movie-meta">
+                            <span>2026</span>
+                            <span class="rating"><i class="fa-solid fa-star"></i> 4.5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="movie-card" onclick="window.location.href='movie-details.html'">
+                    <img src="https://images.unsplash.com/photo-1534809027769-6217b9a46635?q=80&w=400&h=600&auto=format&fit=crop" alt="Movie" class="movie-poster">
+                    <div class="movie-overlay">
+                        <a href="player.html" class="play-btn"><i class="fa-solid fa-play"></i></a>
+                        <div class="action-buttons">
+                            <div class="icon-btn"><i class="fa-regular fa-heart"></i></div>
+                            <div class="icon-btn"><i class="fa-solid fa-plus"></i></div>
+                        </div>
+                    </div>
+                    <div class="movie-info">
+                        <h3>The Lost City</h3>
+                        <div class="movie-meta">
+                            <span>2025</span>
+                            <span class="rating"><i class="fa-solid fa-star"></i> 4.3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="movie-card" onclick="window.location.href='movie-details.html'">
+                    <img src="https://images.unsplash.com/photo-1533613220915-609f661a6fe1?q=80&w=400&h=600&auto=format&fit=crop" alt="Movie" class="movie-poster">
+                    <div class="movie-overlay">
+                        <a href="player.html" class="play-btn"><i class="fa-solid fa-play"></i></a>
+                        <div class="action-buttons">
+                            <div class="icon-btn"><i class="fa-regular fa-heart"></i></div>
+                            <div class="icon-btn"><i class="fa-solid fa-plus"></i></div>
+                        </div>
+                    </div>
+                    <div class="movie-info">
+                        <h3>Cyberpunk 2099</h3>
+                        <div class="movie-meta">
+                            <span>2025</span>
+                            <span class="rating"><i class="fa-solid fa-star"></i> 4.7</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="movie-card" onclick="window.location.href='movie-details.html'">
+                    <img src="https://images.unsplash.com/photo-1509281373149-e957c6296406?q=80&w=400&h=600&auto=format&fit=crop" alt="Movie" class="movie-poster">
+                    <div class="movie-overlay">
+                        <a href="player.html" class="play-btn"><i class="fa-solid fa-play"></i></a>
+                        <div class="action-buttons">
+                            <div class="icon-btn"><i class="fa-regular fa-heart"></i></div>
+                            <div class="icon-btn"><i class="fa-solid fa-plus"></i></div>
+                        </div>
+                    </div>
+                    <div class="movie-info">
+                        <h3>Mindscape</h3>
+                        <div class="movie-meta">
+                            <span>2025</span>
+                            <span class="rating"><i class="fa-solid fa-star"></i> 4.2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="movie-card" onclick="window.location.href='movie-details.html'">
+                    <img src="https://images.unsplash.com/photo-1550100136-e092101726f4?q=80&w=400&h=600&auto=format&fit=crop" alt="Movie" class="movie-poster">
+                    <div class="movie-overlay">
+                        <a href="player.html" class="play-btn"><i class="fa-solid fa-play"></i></a>
+                        <div class="action-buttons">
+                            <div class="icon-btn"><i class="fa-regular fa-heart"></i></div>
+                            <div class="icon-btn"><i class="fa-solid fa-plus"></i></div>
+                        </div>
+                    </div>
+                    <div class="movie-info">
+                        <h3>Desert Storm</h3>
+                        <div class="movie-meta">
+                            <span>2025</span>
+                            <span class="rating"><i class="fa-solid fa-star"></i> 4.6</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="movie-card" onclick="window.location.href='movie-details.html'">
+                    <img src="https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?q=80&w=400&h=600&auto=format&fit=crop" alt="Movie" class="movie-poster">
+                    <div class="movie-overlay">
+                        <a href="player.html" class="play-btn"><i class="fa-solid fa-play"></i></a>
+                        <div class="action-buttons">
+                            <div class="icon-btn"><i class="fa-regular fa-heart"></i></div>
+                            <div class="icon-btn"><i class="fa-solid fa-plus"></i></div>
+                        </div>
+                    </div>
+                    <div class="movie-info">
+                        <h3>The Last Kingdom</h3>
+                        <div class="movie-meta">
+                            <span>2024</span>
+                            <span class="rating"><i class="fa-solid fa-star"></i> 4.9</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <div class="page-btn"><i class="fa-solid fa-chevron-left"></i></div>
+                <div class="page-btn active">1</div>
+                <div class="page-btn">2</div>
+                <div class="page-btn">3</div>
+                <div class="page-btn">...</div>
+                <div class="page-btn">12</div>
+                <div class="page-btn"><i class="fa-solid fa-chevron-right"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="border-top: none;">
+                &copy; 2026 Dankit Stream. All rights reserved. | <a href="admin/index.html" style="color: var(--text-muted); text-decoration: none;">Admin Panel</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/db.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

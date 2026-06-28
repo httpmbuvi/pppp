@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Dankit Stream</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { background-color: #050505; }
+        .dashboard-container {
+            display: flex;
+            gap: 30px;
+            padding: 120px 20px 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            flex: 0 0 280px;
+        }
+
+        .profile-card {
+            text-align: center;
+            padding: 30px 20px;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-color);
+            margin: 0 auto 15px;
+        }
+
+        .profile-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .profile-email {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .sub-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #D4AF37, #FFDF73);
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .nav-item {
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-muted);
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(229,9,20,0.1);
+            color: white;
+        }
+
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+        }
+
+        .dashboard-section {
+            margin-bottom: 40px;
+        }
+
+        .dashboard-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                flex: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar sticky" style="background: rgba(13,13,13,1);">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" class="logo-icon">
+                    <path d="M10 5H20C28.2843 5 35 11.7157 35 20C35 28.2843 28.2843 35 20 35H10V5Z" fill="url(#logoGrad)"/>
+                    <path d="M18 15L26 20L18 25V15Z" fill="#ffffff"/>
+                    <defs>
+                        <linearGradient id="logoGrad" x1="10" y1="5" x2="35" y2="35" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#E50914"/>
+                            <stop offset="1" stop-color="#FF3B30"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                Dankit<span>Stream</span>
+            </a>
+            <div class="nav-actions">
+                <a href="index.html" class="btn btn-secondary"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="profile-card glass-panel">
+                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200&h=200&auto=format&fit=crop" alt="Profile" class="profile-avatar">
+                <h3 class="profile-name">John Doe</h3>
+                <p class="profile-email">johndoe@example.com</p>
+                <div class="sub-badge"><i class="fa-solid fa-crown"></i> VIP Member</div>
+            </div>
+
+            <div class="nav-menu glass-panel" style="padding: 10px;">
+                <div class="nav-item active"><i class="fa-solid fa-chart-line"></i> Dashboard</div>
+                <div class="nav-item"><i class="fa-solid fa-clock-rotate-left"></i> Recently Watched</div>
+                <div class="nav-item"><i class="fa-solid fa-bookmark"></i> Watch Later</div>
+                <div class="nav-item"><i class="fa-solid fa-heart"></i> Favorites</div>
+                <div class="nav-item"><i class="fa-solid fa-bell"></i> Notifications <span class="badge badge-new" style="position: static; margin-left: auto;">3</span></div>
+                <div class="nav-item"><i class="fa-solid fa-credit-card"></i> Subscription</div>
+                <div class="nav-item"><i class="fa-solid fa-gear"></i> Settings</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            
+            <div class="dashboard-section">
+                <h2><i class="fa-solid fa-clock-rotate-left"></i> Continue Watching</h2>
+                <div class="movie-grid" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));">
+                    <div class="movie-card" onclick="window.location.href='player.html'">
+                        <img src="https://images.unsplash.com/photo-1616530940355-351fabd9524b?q=80&w=400&h=600&auto=format&fit=crop" class="movie-poster">
+                        <div class="movie-overlay">
+                            <a href="player.html" class="play-btn"><i class="fa-solid fa-play"></i></a>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 65%;"></div></div>
+                        <div class="movie-info">
+                            <h3>Interstellar Journey</h3>
+                            <div class="movie-meta"><span>1h 12m left</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-section">
+                <h2><i class="fa-solid fa-heart" style="color: var(--accent-color);"></i> My Favorites</h2>
+                <div class="movie-grid" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));">
+                    <div class="movie-card" onclick="window.location.href='movie-details.html'">
+                        <div class="badge badge-premium">VIP</div>
+                        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=400&h=600&auto=format&fit=crop" class="movie-poster">
+                        <div class="movie-overlay">
+                            <a href="player.html" class="play-btn"><i class="fa-solid fa-play"></i></a>
+                            <div class="action-buttons">
+                                <div class="icon-btn active"><i class="fa-solid fa-heart"></i></div>
+                            </div>
+                        </div>
+                        <div class="movie-info">
+                            <h3>The Dark Knight Returns</h3>
+                            <div class="movie-meta"><span>2026</span></div>
+                        </div>
+                    </div>
+                    <div class="movie-card" onclick="window.location.href='movie-details.html'">
+                        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=400&h=600&auto=format&fit=crop" class="movie-poster">
+                        <div class="movie-overlay">
+                            <a href="player.html" class="play-btn"><i class="fa-solid fa-play"></i></a>
+                            <div class="action-buttons">
+                                <div class="icon-btn active"><i class="fa-solid fa-heart"></i></div>
+                            </div>
+                        </div>
+                        <div class="movie-info">
+                            <h3>Neon Shadows</h3>
+                            <div class="movie-meta"><span>2026</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-section">
+                <h2><i class="fa-solid fa-credit-card"></i> Subscription Info</h2>
+                <div class="glass-panel" style="padding: 25px; border-left: 4px solid var(--gold-highlight);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                        <div>
+                            <h3 style="margin-bottom: 5px;">VIP 4K Plan</h3>
+                            <p style="color: var(--text-muted);">Next billing date: <strong>August 15, 2026</strong></p>
+                        </div>
+                        <div style="font-size: 1.5rem; font-weight: 700;">$19.99<span style="font-size: 1rem; color: var(--text-muted); font-weight: 400;">/mo</span></div>
+                    </div>
+                    <div style="margin-top: 20px; display: flex; gap: 15px;">
+                        <button class="btn btn-secondary">Change Plan</button>
+                        <button class="btn btn-secondary" style="color: var(--accent-color); border-color: rgba(229,9,20,0.3);">Cancel Subscription</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html>

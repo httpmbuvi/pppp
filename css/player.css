@@ -1,0 +1,287 @@
+.player-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    background: #000;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    transition: var(--transition);
+}
+
+.player-container.theater-mode {
+    max-width: 100%;
+    margin: 0;
+    border-radius: 0;
+    height: 100vh;
+}
+
+.player-container.theater-mode video {
+    height: 100vh;
+}
+
+video {
+    width: 100%;
+    display: block;
+}
+
+/* Fullscreen handling */
+.player-container:fullscreen {
+    max-width: 100%;
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    border-radius: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #000;
+}
+
+.player-container:fullscreen video {
+    height: 100vh;
+    max-height: 100vh;
+    width: 100%;
+    object-fit: contain;
+}
+
+.player-container:-webkit-full-screen {
+    max-width: 100%;
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    border-radius: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #000;
+}
+
+.player-container:-webkit-full-screen video {
+    height: 100vh;
+    max-height: 100vh;
+    width: 100%;
+    object-fit: contain;
+}
+
+.player-controls {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(0deg, rgba(0,0,0,0.9) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.player-container:hover .player-controls {
+    opacity: 1;
+}
+
+/* Progress Bar */
+.progress-container {
+    width: 100%;
+    height: 6px;
+    background: rgba(255,255,255,0.3);
+    cursor: pointer;
+    border-radius: 3px;
+    position: relative;
+}
+
+.progress-filled {
+    height: 100%;
+    background: var(--accent-color);
+    border-radius: 3px;
+    width: 0%;
+    position: relative;
+}
+
+.progress-filled::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    top: -4px;
+    width: 14px;
+    height: 14px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 5px rgba(0,0,0,0.5);
+}
+
+/* Controls Wrapper */
+.controls-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.controls-left, .controls-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.control-btn {
+    background: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.control-btn:hover {
+    color: var(--accent-color);
+}
+
+.time-display {
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Volume Slider */
+.volume-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.volume-slider {
+    width: 80px;
+    height: 4px;
+    -webkit-appearance: none;
+    background: rgba(255,255,255,0.3);
+    border-radius: 2px;
+    outline: none;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+}
+
+.speed-select {
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 0.9rem;
+    cursor: pointer;
+    outline: none;
+}
+
+.speed-select option {
+    background: var(--bg-color);
+    color: white;
+}
+
+/* Back Button */
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.back-btn:hover {
+    background: var(--accent-color);
+}
+
+/* Auto Next Overlay */
+.auto-next-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s;
+}
+
+.auto-next-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.auto-next-overlay h3 {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+/* Player layout page */
+.player-page-content {
+    display: flex;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.video-info-section {
+    flex: 1;
+}
+
+.related-videos {
+    flex: 0 0 350px;
+}
+
+.related-video-card {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+    background: var(--glass-bg);
+    padding: 10px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.related-video-card:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.related-thumb {
+    width: 120px;
+    height: 68px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.related-info h4 {
+    font-size: 0.95rem;
+    margin-bottom: 5px;
+}
+
+.related-info p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+@media (max-width: 900px) {
+    .player-page-content {
+        flex-direction: column;
+    }
+    .related-videos {
+        flex: 1;
+    }
+}

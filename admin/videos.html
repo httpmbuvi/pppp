@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Management | Dankit Stream Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            Dankit<span>Stream</span>
+        </div>
+        <ul class="nav flex-column mt-3">
+            <li class="nav-item">
+                <a class="nav-link" href="dashboard.html">
+                    <i class="fa-solid fa-gauge"></i> Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="videos.html">
+                    <i class="fa-solid fa-video"></i> Video Management
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="movies.html">
+                    <i class="fa-solid fa-film"></i> Movie Management
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="users.html">
+                    <i class="fa-solid fa-users"></i> Users
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="settings.html">
+                    <i class="fa-solid fa-gear"></i> Settings
+                </a>
+            </li>
+            <li class="nav-item mt-5">
+                <a class="nav-link text-danger" href="#" id="logoutBtn">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <div class="topbar">
+            <div>
+                <button class="btn btn-dark d-md-none" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
+                <h4 class="m-0 d-inline-block ms-2">Video Management</h4>
+            </div>
+            <div>
+                <span class="me-3"><i class="fa-solid fa-user"></i> Welcome, Admin</span>
+                <a href="../index.html" class="btn btn-outline-light btn-sm" target="_blank"><i
+                        class="fa-solid fa-eye"></i> View Site</a>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="h3 m-0">All Videos</h2>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addVideoModal">
+                <i class="fa-solid fa-plus"></i> Add New Video
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Type</th>
+                                <th>Category</th>
+                                <th>Views</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="videosTableBody">
+                            <tr>
+                                <td colspan="7" class="text-center text-muted py-4">Loading videos...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Video Modal -->
+        <div class="modal fade" id="addVideoModal" tabindex="-1" data-bs-theme="dark">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content" style="background-color: var(--bg-panel); border: 1px solid #333;">
+                    <div class="modal-header border-bottom border-secondary">
+                        <h5 class="modal-title text-white">Add New Video</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="addVideoForm">
+                            <div class="row">
+                                <div class="col-md-8 mb-3">
+                                    <label class="form-label text-muted">Title *</label>
+                                    <input type="text" id="vidTitle" class="form-control" required>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label text-muted">Type</label>
+                                    <select class="form-select" id="vidType">
+                                        <option value="Movie">Movie</option>
+                                        <option value="Series">TV Series</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Video Source *</label>
+                                <ul class="nav nav-tabs mb-3" id="videoSourceTab" role="tablist"
+                                    style="border-bottom: 1px solid #333;">
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#upload"
+                                            type="button"
+                                            style="color: white; background: transparent; border-color: #333 #333 transparent;">Upload
+                                            Local File</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#url"
+                                            type="button"
+                                            style="color: var(--text-muted); background: transparent; border-color: transparent;">External
+                                            URL</button>
+                                    </li>
+                                </ul>
+                                <div class="tab-content">
+                                    <div class="tab-pane fade show active" id="upload" role="tabpanel">
+                                        <input type="file" id="vidFile" class="form-control"
+                                            accept="video/mp4,video/x-m4v,video/*">
+                                        <small class="text-muted mt-1 d-block">Select a video file from your computer
+                                            (.mp4, .mkv, etc.)</small>
+                                    </div>
+                                    <div class="tab-pane fade" id="url" role="tabpanel">
+                                        <input type="url" id="vidUrl" class="form-control" placeholder="https://...">
+                                        <small class="text-muted mt-1 d-block">Or provide a direct link to the video
+                                            stream.</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Thumbnail Image</label>
+                                <input type="file" id="vidThumbnail" class="form-control" accept="image/*">
+                                <small class="text-muted mt-1 d-block">Upload a cover image for the video.</small>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-muted">Category</label>
+                                    <select class="form-select" id="vidCategory">
+                                        <option value="Action">Action</option>
+                                        <option value="Comedy">Comedy</option>
+                                        <option value="Sci-Fi">Sci-Fi</option>
+                                        <option value="Romance">Romance</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-muted">Access</label>
+                                    <select class="form-select" id="vidAccess">
+                                        <option value="Free">Free</option>
+                                        <option value="Premium">Premium</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Description</label>
+                                <textarea class="form-control" id="vidDescription" rows="3"></textarea>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer border-top border-secondary">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-primary" onclick="saveVideo()">Save Video</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/db.js"></script>
+    <script src="js/admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            renderVideosTable();
+        });
+
+        function renderVideosTable() {
+            const tbody = document.getElementById('videosTableBody');
+            const videos = DB.getVideos();
+
+            if (videos.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-4">No videos found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = videos.map(v => `
+                <tr>
+                    <td>#${v.id}</td>
+                    <td class="fw-bold">${v.title}</td>
+                    <td><span class="badge bg-secondary">${v.type}</span></td>
+                    <td>${v.category}</td>
+                    <td>${v.views}</td>
+                    <td>
+                        <span class="badge bg-${v.status === 'Active' ? 'success' : 'warning text-dark'}">${v.status}</span>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-light"><i class="fa-solid fa-pen"></i></button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteVideo(${v.id})"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function saveVideo() {
+            const title = document.getElementById('vidTitle').value;
+            const type = document.getElementById('vidType').value;
+            const category = document.getElementById('vidCategory').value;
+            const access = document.getElementById('vidAccess').value;
+            const desc = document.getElementById('vidDescription').value;
+
+            const fileInput = document.getElementById('vidFile');
+            const urlInput = document.getElementById('vidUrl');
+            const thumbInput = document.getElementById('vidThumbnail');
+
+            let finalUrl = '';
+            let fileToSave = null;
+
+            if (!title) {
+                alert("Please enter a title");
+                return;
+            }
+
+            // Check if file was uploaded
+            if (fileInput.files.length > 0) {
+                fileToSave = fileInput.files[0];
+                finalUrl = 'localfile'; // Marker
+            } else if (urlInput.value) {
+                finalUrl = urlInput.value;
+            } else {
+                alert("Please select a file or provide a URL.");
+                return;
+            }
+
+            const finishSave = (posterDataUrl) => {
+                const newVideo = DB.addVideo({
+                    title: title,
+                    type: type,
+                    category: category,
+                    access: access,
+                    description: desc,
+                    url: finalUrl,
+                    poster: posterDataUrl
+                });
+
+                if (fileToSave) {
+                    VideoStorage.saveVideoFile(newVideo.id, fileToSave);
+                }
+
+                // Reset form and modal
+                document.getElementById('addVideoForm').reset();
+                bootstrap.Modal.getInstance(document.getElementById('addVideoModal')).hide();
+                renderVideosTable();
+            };
+
+            // Process thumbnail if uploaded
+            if (thumbInput.files.length > 0) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const img = new Image();
+                    img.onload = function () {
+                        const canvas = document.createElement('canvas');
+                        const MAX_WIDTH = 600;
+                        let scaleSize = 1;
+                        if (img.width > MAX_WIDTH) {
+                            scaleSize = MAX_WIDTH / img.width;
+                        }
+                        canvas.width = img.width * scaleSize;
+                        canvas.height = img.height * scaleSize;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        // Save as JPEG to keep size small
+                        finishSave(canvas.toDataURL('image/jpeg', 0.8));
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(thumbInput.files[0]);
+            } else {
+                finishSave(undefined);
+            }
+        }
+
+        function deleteVideo(id) {
+            if (confirm("Are you sure you want to delete this video?")) {
+                DB.deleteVideo(id);
+                renderVideosTable();
+            }
+        }
+    </script>
+</body>
+
+</html>
